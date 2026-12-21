@@ -51,6 +51,18 @@ target_include_directories(pf PUBLIC include)
 target_link_libraries(pf PUBLIC ggml)
 target_compile_options(pf PRIVATE -Wall -Wextra)
 
+add_library(pf_shared SHARED
+    src/backend.cpp
+    src/gguf_loader.cpp
+    src/model.cpp
+    src/ner.cpp
+    src/pf.cpp
+    src/tokenizer.cpp
+)
+target_include_directories(pf_shared PUBLIC include)
+target_link_libraries(pf_shared PUBLIC ggml)
+target_compile_options(pf_shared PRIVATE -Wall -Wextra)
+
 if (PF_BUILD_TOOLS)
     add_executable(pf-cli tools/pf-cli.cpp)
     target_link_libraries(pf-cli PRIVATE pf)
